@@ -6,9 +6,9 @@ The idea is compelling. Instead of asking the model for sequence of tools or dec
 
 Tool orchestration is often a fairly narrow task. Most of the time, you need conditions, loops, simple transformations, and a way to pass values between steps. Python can certainly do that, but it can also do far more. That extra expressive power comes with a cost. The runtime becomes harder to constrain, harder to inspect, and harder to trust. As a result, the system around the orchestrator becomes more complex as well.
 
-**Anthropic proposed running the generated code in a container and bridging execution between the orchestrator and the actual tool layer**. Containers are nice, but they are not really designed to be a perfect security boundary for untrusted code. When we consider network access (with potential DNS tunneling), runtime pausing, and external tool coordination - proposed solution starts looking much more complex.
+**Anthropic proposed running the generated code in a container and bridging execution between the orchestrator and the actual tool layer**. Containers are nice, but they are not really designed to be a perfect security boundary for untrusted code. When we consider network access (with potential DNS tunneling), runtime pausing, and external tool coordination - proposed solution starts looking much more complex to support.
 
-People began looking for alternatives. 
+People began looking for solutions.
 
 One way is to harder containers with something like [gVisor](https://gvisor.dev) - a secure layer of isolation between running applications and the host operating system. **Another way is to consider VMs**. VMs are great, but VM startup can be painful. There are some solutions like Firecracker, but still this can be a noticeble overhead for tools orchestration problem. Both solutions still require a network between the orchestrator and the actual tool layer.
 
